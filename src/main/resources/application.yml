@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: course-enrollment-system
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.company.enrollment: INFO
