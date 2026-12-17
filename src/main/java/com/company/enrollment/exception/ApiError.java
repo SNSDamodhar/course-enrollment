@@ -6,6 +6,8 @@ public record ApiError(
         Instant timestamp,
         int status,
         String error,
-        String message
+        String code,
+        String message,
+        String path
 ) {
 }

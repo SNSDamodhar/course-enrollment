@@ -2,9 +2,7 @@ package com.company.enrollment.service;
 
 import com.company.enrollment.dto.CourseResponse;
 import com.company.enrollment.dto.EnrollmentResponse;
-import com.company.enrollment.model.Student;
-
-import java.util.List;
+import com.company.enrollment.dto.WaitlistResponse;
 
 public interface EnrollmentService {
 
@@ -14,7 +12,5 @@ public interface EnrollmentService {
 
     CourseResponse getCourseDetails(String courseId);
 
-    List<String> getWaitlist(String courseId);
-
-    void registerStudent(Student student);
+    WaitlistResponse getWaitlist(String courseId);
 }

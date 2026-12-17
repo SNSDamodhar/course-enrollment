@@ -19,5 +19,8 @@ public record CourseOffering(
         if (requiredPrerequisite == null || requiredPrerequisite.isBlank()) {
             throw new IllegalArgumentException("Required prerequisite is mandatory");
         }
+        id = id.trim();
+        name = name.trim();
+        requiredPrerequisite = requiredPrerequisite.trim();
     }
 }

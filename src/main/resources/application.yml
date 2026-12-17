@@ -5,6 +5,15 @@ spring:
 server:
   port: 8080
 
+app:
+  seed-data:
+    enabled: true
+  course:
+    id: JAVA101
+    name: Java Programming
+    capacity: 3
+    required-prerequisite: CORE_JAVA
+
 logging:
   level:
     com.company.enrollment: INFO

@@ -1,6 +1,7 @@
 package com.company.enrollment.model;
 
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public record Student(
         String id,
@@ -14,8 +15,21 @@ public record Student(
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Student name is required");
         }
-        completedPrerequisites = completedPrerequisites == null
-                ? Set.of()
-                : Set.copyOf(completedPrerequisites);
+        id = id.trim();
+        name = name.trim();
+
+        if (completedPrerequisites == null) {
+            completedPrerequisites = Set.of();
+        } else {
+            // Validate before Set.copyOf because Set.copyOf throws NullPointerException on null elements.
+            for (String prerequisite : completedPrerequisites) {
+                if (prerequisite == null || prerequisite.isBlank()) {
+                    throw new IllegalArgumentException("Prerequisites must not contain null or blank values");
+                }
+            }
+            completedPrerequisites = completedPrerequisites.stream()
+                    .map(String::trim)
+                    .collect(Collectors.toUnmodifiableSet());
+        }
     }
 }
